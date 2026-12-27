@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>リトミック 日曜 10:45〜11:45 開講希望フォーム | なかむらバイオリン教室</title>
+    <!-- 希望者を募る間だけのページなので、検索結果には出さない -->
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Maru+Gothic:wght@300;400;500;700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../src/index.css?v=20261018">
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="container">
+            <a href="../../" class="logo">
+                なかむらバイオリン教室
+                <small>高松音楽と暮らしの教室</small>
+            </a>
+        </div>
+    </header>
+
+    <!-- ===== PAGE HERO ===== -->
+    <div class="page-hero">
+        <div class="container">
+            <div class="page-hero-text">
+                <div class="page-hero-badge">リトミック教室</div>
+                <h1>開講希望フォーム</h1>
+                <p class="page-hero-sub">日曜 10:45〜11:45のクラスを検討しています。<br>
+                    お申し込みが多数の場合に開講します。</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+
+            <form id="in-form" class="bk-panel" novalidate>
+                <h2 class="bk-head">日曜 10:45〜11:45の開講を希望する</h2>
+                <p class="bk-hint">開講が決まりましたら、ご入力のメールアドレスへご連絡します。<br>
+                    このフォームの送信で、レッスンのお申込みが確定することはありません。</p>
+
+                <div class="bk-field">
+                    <label for="in-name">保護者のお名前 <span class="bk-required">必須</span></label>
+                    <input type="text" id="in-name" maxlength="50" autocomplete="name">
+                </div>
+                <div class="bk-field">
+                    <label for="in-email">メールアドレス <span class="bk-required">必須</span></label>
+                    <input type="email" id="in-email" maxlength="254" autocomplete="email">
+                </div>
+
+                <fieldset class="bk-fieldset">
+                    <legend>参加を希望するお子様</legend>
+                    <div class="bk-namepair">
+                        <div class="bk-field">
+                            <label for="in-child1">1人目のお名前 <span class="bk-required">必須</span></label>
+                            <input type="text" id="in-child1" maxlength="50" autocomplete="off">
+                        </div>
+                        <div class="bk-field">
+                            <label for="in-birth1">生年月日 <span class="bk-required">必須</span></label>
+                            <input type="date" id="in-birth1">
+                        </div>
+                    </div>
+                    <div class="bk-namepair">
+                        <div class="bk-field">
+                            <label for="in-child2">2人目のお名前（任意）</label>
+                            <input type="text" id="in-child2" maxlength="50" autocomplete="off">
+                        </div>
+                        <div class="bk-field">
+                            <label for="in-birth2">生年月日（任意）</label>
+                            <input type="date" id="in-birth2">
+                        </div>
+                    </div>
+                    <div class="bk-namepair">
+                        <div class="bk-field">
+                            <label for="in-child3">3人目のお名前（任意）</label>
+                            <input type="text" id="in-child3" maxlength="50" autocomplete="off">
+                        </div>
+                        <div class="bk-field">
+                            <label for="in-birth3">生年月日（任意）</label>
+                            <input type="date" id="in-birth3">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="bk-field">
+                    <label for="in-note">ご連絡事項（任意）</label>
+                    <textarea id="in-note" rows="3" maxlength="1000"></textarea>
+                </div>
+
+                <!-- 自動投稿をよけるための欄。人には見えない -->
+                <div hidden>
+                    <input type="text" id="in-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="bk-privacy">
+                    <strong>個人情報の取扱いについて</strong>
+                    <p>お預かりした個人情報は、ご連絡・ご案内などの目的以外には使用せず、第三者に開示することはございません。</p>
+                </div>
+
+                <p id="in-error" class="bk-error" role="alert"></p>
+                <button type="submit" id="in-submit" class="btn btn-primary btn-primary--lg">開講希望を送る</button>
+            </form>
+
+            <div id="in-done" class="bk-panel bk-panel--done" tabindex="-1" hidden>
+                <h2 class="bk-head">開講希望を受け付けました</h2>
+                <p>ありがとうございます。開講が決まりましたら、ご入力のメールアドレスへご連絡します。</p>
+                <br>
+                <a href="../" class="btn btn-outline">リトミック教室のページへもどる</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                なかむらバイオリン教室 &nbsp;|&nbsp; &copy; 2026 高松音楽と暮らしの教室. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../src/interest.js?v=20261227"></script>
+</body>
+
+</html>

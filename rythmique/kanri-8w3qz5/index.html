@@ -69,6 +69,7 @@
                     <div class="ad-tabs">
                         <button type="button" class="ad-tab ad-tab--on" data-tab="slots">開講日</button>
                         <button type="button" class="ad-tab" data-tab="tickets">お申込み</button>
+                        <button type="button" class="ad-tab" data-tab="interests">開講希望</button>
                         <button type="button" class="ad-tab" data-tab="qr">出席QR</button>
                     </div>
                     <div class="ad-bar-actions">
@@ -131,6 +132,16 @@
                     </div>
                 </div>
 
+                <!-- 開講希望 -->
+                <div id="ad-panel-interests" hidden>
+                    <div class="bk-panel">
+                        <div class="ad-month-nav">
+                            <strong>開講希望 <span id="ad-interest-count"></span></strong>
+                        </div>
+                        <div id="ad-interests"></div>
+                    </div>
+                </div>
+
                 <!-- お申込み -->
                 <div id="ad-panel-tickets" hidden>
                     <div class="bk-panel">
@@ -159,7 +170,7 @@
     </footer>
 
     <script src="../../src/vendor/qrcode.js"></script>
-    <script src="../../src/admin.js?v=20261025"></script>
+    <script src="../../src/admin.js?v=20261227"></script>
 </body>
 
 </html>

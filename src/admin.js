@@ -122,6 +122,7 @@
     currentMonth = now.getFullYear() + '-' + pad(now.getMonth() + 1);
     loadSlots();
     loadTickets();
+    loadInterests();
   }
 
   function logout() {
@@ -632,6 +633,83 @@
       .catch(function (e) { alert(e.message); });
   }
 
+  /* ===== 開講希望 ===== */
+
+  function loadInterests() {
+    var box = $('#ad-interests');
+    box.textContent = '読み込んでいます…';
+    api('/admin/interests')
+      .then(function (d) { renderInterests(d.interests || []); })
+      .catch(function (e) { box.textContent = e.message; });
+  }
+
+  function renderInterests(list) {
+    var box = $('#ad-interests');
+    box.innerHTML = '';
+
+    var children = list.reduce(function (n, i) { return n + i.children.length; }, 0);
+    $('#ad-interest-count').textContent =
+      list.length + '件（お子様 ' + children + '人）';
+
+    if (list.length === 0) {
+      box.innerHTML = '<p class="bk-hint">開講希望はまだ届いていません。</p>';
+      return;
+    }
+
+    list.forEach(function (i) {
+      var card = document.createElement('div');
+      card.className = 'ad-ticket';
+
+      var head = document.createElement('div');
+      head.className = 'ad-slot-head';
+      var name = document.createElement('strong');
+      name.textContent = i.guardianName;
+      head.appendChild(name);
+      card.appendChild(head);
+
+      var dl = document.createElement('dl');
+      dl.className = 'ad-dl';
+      [
+        ['希望の枠', i.slot],
+        ['お子様', i.children.map(function (c) {
+          return c.name + '（' + c.birthDate + '生まれ・' + ageOn(c.birthDate, todayJst()) + '歳）';
+        }).join('、')],
+        ['メール', i.email],
+        // createdAt は UTC なので、日本の日付に直して出す
+        ['受付日', new Date(Date.parse(i.createdAt) + 9 * 3600 * 1000).toISOString().slice(0, 10)]
+      ].forEach(function (r) {
+        var dt = document.createElement('dt');
+        dt.textContent = r[0];
+        var dd = document.createElement('dd');
+        dd.textContent = r[1];
+        dl.appendChild(dt);
+        dl.appendChild(dd);
+      });
+      card.appendChild(dl);
+
+      if (i.note) {
+        var note = document.createElement('p');
+        note.className = 'ad-note';
+        note.textContent = 'ご連絡事項: ' + i.note;
+        card.appendChild(note);
+      }
+
+      var acts = document.createElement('div');
+      acts.className = 'ad-actions';
+      acts.appendChild(btn('削除', function () {
+        if (!window.confirm(
+          i.guardianName + ' さんの開講希望を削除します。\n元に戻せません。よろしいですか？'
+        )) return;
+        api('/admin/interests/' + encodeURIComponent(i.interestId), { method: 'DELETE' })
+          .then(loadInterests)
+          .catch(function (e) { alert(e.message); });
+      }));
+      card.appendChild(acts);
+
+      box.appendChild(card);
+    });
+  }
+
   /* ===== 出席用QR ===== */
 
   var qrTimer = null;
@@ -699,7 +777,9 @@
     $('#ad-logout').addEventListener('click', logout);
     $('#ad-prev').addEventListener('click', function () { shiftMonth(-1); });
     $('#ad-next').addEventListener('click', function () { shiftMonth(1); });
-    $('#ad-reload').addEventListener('click', function () { loadSlots(); loadTickets(); });
+    $('#ad-reload').addEventListener('click', function () {
+      loadSlots(); loadTickets(); loadInterests();
+    });
     $('#ad-add-form').addEventListener('submit', onAddSlot);
     $('#ad-export').addEventListener('click', exportCsv);
     // 取得済みの一覧を出し分けるだけなので、読み込み直さない
@@ -714,6 +794,7 @@
         t.classList.add('ad-tab--on');
         $('#ad-panel-slots').hidden = t.dataset.tab !== 'slots';
         $('#ad-panel-tickets').hidden = t.dataset.tab !== 'tickets';
+        $('#ad-panel-interests').hidden = t.dataset.tab !== 'interests';
         $('#ad-panel-qr').hidden = t.dataset.tab !== 'qr';
         // 表示しているときだけ更新を回す
         if (t.dataset.tab === 'qr') { startQr(); } else { stopQr(); }

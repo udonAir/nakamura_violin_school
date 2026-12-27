@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(r => r.ok ? r.json() : null)
             .then(data => {
                 const slots = ((data && data.slots) || [])
-                    .filter(s => s.status !== 'closed' && s.date >= todayJst);
+                    .filter(s => s.status === 'open' && s.date >= todayJst);
                 if (slots.length === 0) return;
 
                 const byMonth = new Map();
@@ -105,10 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const wd = WEEKDAYS[new Date(Date.UTC(y, mm - 1, dd)).getUTCDay()];
                         const li = document.createElement('li');
                         li.textContent = `${mm}/${dd}（${wd}）${s.startTime}〜${s.endTime}`;
-                        if (s.status === 'cancelled') {
-                            li.classList.add('is-cancelled');
-                            li.insertAdjacentHTML('beforeend', '<span class="lesson-schedule-tag">休講</span>');
-                        } else if (s.full) {
+                        if (s.full) {
                             li.insertAdjacentHTML('beforeend', '<span class="lesson-schedule-tag">満席</span>');
                         }
                         ul.appendChild(li);
